@@ -1,0 +1,66 @@
+{
+  "name": "@webship-js/osticket-steps",
+  "version": "2.0.0",
+  "description": "Cucumber step definitions for osTicket, the open-source helpdesk ticket system, a pack for webship-js (Playwright and Cucumber): the client portal (opening a ticket, the client's tickets, a reply), the staff panel (logging in and its refusal, a ticket's replies and internal notes, its status, assignee and department), the queues and the search, and what an agent or a client may not see or do. Test content is made through the site's own pages and removed with osTicket's own Delete Ticket.",
+  "main": "tests/step-definitions/osticket-helpers.js",
+  "files": [
+    "tests/step-definitions/",
+    "tests/features/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "cucumber-js --config cucumber.js",
+    "test:dry": "cucumber-js --config cucumber.js --dry-run",
+    "test:examples": "node tests/check-examples.js",
+    "test:paths": "node tests/check-paths.js",
+    "test:must-fail": "node tests/check-must-fail.js",
+    "test:chromium": "BROWSER=chromium cucumber-js --config cucumber.js",
+    "test:firefox": "BROWSER=firefox cucumber-js --config cucumber.js",
+    "test:webkit": "BROWSER=webkit cucumber-js --config cucumber.js",
+    "test:headed": "HEADLESS=false cucumber-js --config cucumber.js",
+    "generate-reports": "generate-reports",
+    "test:fast": "SLOW_MO=0 cucumber-js --config cucumber.js"
+  },
+  "keywords": [
+    "webship-js",
+    "osticket",
+    "helpdesk",
+    "tickets",
+    "cucumber",
+    "cucumber-js",
+    "playwright",
+    "bdd",
+    "gherkin",
+    "step-definitions",
+    "e2e-testing",
+    "helpdesk",
+    "support"
+  ],
+  "author": "Webship.co",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webship/osticket-steps.git"
+  },
+  "bugs": {
+    "url": "https://github.com/webship/osticket-steps/issues"
+  },
+  "homepage": "https://github.com/webship/osticket-steps#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">= 24.0"
+  },
+  "peerDependencies": {
+    "webship-js": "^2.0.16"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.0",
+    "webship-js": "^2.0.17"
+  },
+  "overrides": {
+    "@cucumber/cucumber": "^12"
+  }
+}
