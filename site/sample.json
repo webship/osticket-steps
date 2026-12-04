@@ -1,0 +1,76 @@
+{
+    "tickets": [
+        {
+            "email": "requester@example.com",
+            "name": "Requester Test",
+            "subject": "The login page does not keep the user name",
+            "department": "Support",
+            "topic": 10,
+            "message": "After a wrong password the form is empty again.",
+            "assignee": "developer",
+            "replies": [
+                {
+                    "by": "developer",
+                    "text": "Reproduced on the test site."
+                }
+            ],
+            "notes": [
+                {
+                    "by": "owner",
+                    "text": "The session cookie is set too late."
+                }
+            ]
+        },
+        {
+            "email": "requester@example.com",
+            "name": "Requester Test",
+            "subject": "Exported reports have no date",
+            "department": "Support",
+            "topic": 1,
+            "message": "The CSV export has no date column."
+        },
+        {
+            "email": "requester@example.com",
+            "name": "Requester Test",
+            "subject": "Attachments larger than 2 MB fail",
+            "department": "Support",
+            "topic": 10,
+            "message": "A 3 MB file gives an error page.",
+            "assignee": "developer",
+            "replies": [
+                {
+                    "by": "developer",
+                    "text": "Fixed with a larger upload limit."
+                }
+            ],
+            "status": "Resolved"
+        },
+        {
+            "email": "owner@example.com",
+            "name": "Owner Test",
+            "subject": "The upload error page has no way back",
+            "department": "Maintenance",
+            "topic": 10,
+            "message": "The error page has no link back to the form.",
+            "assignee": "developer"
+        },
+        {
+            "email": "requester@example.com",
+            "name": "Requester Test",
+            "subject": "A theme of another colour",
+            "department": "Support",
+            "topic": 2,
+            "message": "Could the site have a darker theme?",
+            "status": "Closed"
+        },
+        {
+            "email": "sales.contact@example.com",
+            "name": "Sales Contact",
+            "subject": "The release checklist of the site",
+            "department": "Sales",
+            "topic": 1,
+            "message": "The checklist for the next release.",
+            "assignee": "owner"
+        }
+    ]
+}
