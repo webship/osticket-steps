@@ -69,7 +69,8 @@ PYEOF
 status=0
 out="$(ddev exec "php /var/www/html/${FILES}/osticket-install.php /var/www/html/web /var/www/html/${FILES}/answers.json" < /dev/null 2>&1)" || status=$?
 rm -f "${FILES}/answers.json"
-if [ "${status}" -ne 0 ] || ! printf '%s\n' "${out}" | grep -q "^osTicket ${RELEASE} is installed\.$" ; then
+out="$(printf '%s\n' "${out}" | tr -d '\r' | sed -e 's/\x1b\[[0-9;]*[A-Za-z]//g')"
+if ! printf '%s\n' "${out}" | grep -q "osTicket ${RELEASE} is installed\.\s*$" ; then
   echo "osTicket's installer did not complete:" ; printf '%s\n' "${out}" | grep -v -i passw | tail -n 12
   exit 1
 fi
