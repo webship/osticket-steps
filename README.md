@@ -252,6 +252,10 @@ that cannot fail proves nothing.
 The logo is osTicket's own, as its staff panel shows it (`scp/images/ost-logo.png` of osTicket's source, GPL-2.0). It
 names the platform the pack tests.
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT (see `LICENSE`).
