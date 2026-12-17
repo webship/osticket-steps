@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/osticket-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/osticket-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/osticket-steps) · [GitHub](https://github.com/webship/osticket-steps) · [Issues](https://github.com/webship/osticket-steps/issues) · [Releases](https://github.com/webship/osticket-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/osticket-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing osTicket, the open-source helpdesk ticket system, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js. The pack covers both sides of a helpdesk:
@@ -132,6 +136,16 @@ npx cucumber-js tests/features/tickets.feature       # one feature
 CUCUMBER_TAGS=@permissions npx cucumber-js           # one tag
 ```
 
+## Install
+
+```bash
+npm install --save-dev webship-js @webship-js/osticket-steps
+```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-osticket`](https://webship.co/docs/webship-workspace/1.0.x/plugins/osticket) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-osticket#install).
+
 ## Steps
 
 ### Test content
@@ -211,6 +225,19 @@ Scenario: A department an agent has no access to
 - **The staff panel loads its pages without a page load,** and a ticket page scrolls itself to its thread: the steps
   wait for the page's own content and open osTicket's menus and dialogs as its own script does.
 - **A reply by an agent assigns the ticket to that agent** when nobody has it, as osTicket does.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of osTicket (the build makes them with its own tools).
+
+| User | Role in osTicket | What they can do |
+| --- | --- | --- |
+| `owner` | agent, administrator | Helpdesk admin, all departments |
+| `developer` | agent, Expanded Access | Works tickets of its departments |
+| `viewer` | agent, View only | Reads tickets |
+| `requester` | user (client portal) | Opens and follows own tickets |
+
+Roles as osTicket documents them: https://docs.osticket.com/en/latest/Admin/Agents/Roles.html
 
 ## Test users
 
